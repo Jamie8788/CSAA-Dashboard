@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #fbf6ec;
+  --paper-2: #f5ecd9;
+  --paper-3: #ebe0c5;
+  --ink: #1a1612;
+  --ink-2: #5b4f3d;
+  --ink-3: #8a7c66;
+  --accent: #a93226;
+}
+
+html, body { background: var(--paper); color: var(--ink); }
+body { font-family: 'Inter', system-ui, sans-serif; }
+.serif { font-family: 'Newsreader', Georgia, serif; }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md border border-ink/15 bg-paper px-3 py-1.5 text-sm font-medium text-ink hover:bg-paper2 transition;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-ink px-3 py-1.5 text-sm font-medium text-paper hover:bg-ink2 transition;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-paper hover:opacity-90 transition;
+  }
+  .input {
+    @apply w-full rounded-md border border-ink/15 bg-paper px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink/20;
+  }
+  .label {
+    @apply block text-xs font-medium uppercase tracking-wide text-ink2 mb-1;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-paper px-3 py-1 text-xs font-medium text-ink hover:bg-paper2 transition cursor-pointer;
+  }
+  .chip-on {
+    @apply border-ink bg-ink text-paper hover:bg-ink2;
+  }
+  .card {
+    @apply rounded-lg border border-ink/10 bg-paper shadow-soft hover:shadow-lift transition cursor-pointer;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full bg-paper2 px-2 py-0.5 text-[11px] font-medium text-ink2;
+  }
+}

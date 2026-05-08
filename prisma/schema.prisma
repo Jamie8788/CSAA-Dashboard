@@ -1,0 +1,92 @@
+// CSAA Dashboard schema
+// Local: SQLite. To deploy to Vercel, change provider to "postgresql" and DATABASE_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Community {
+  id             String   @id
+  name           String
+  slug           String   @unique
+  section        String?
+  orgType        String   // Community | Health Authority | Indigenous Organization | Friendship Centre | Child & Family Services | Umbrella Organization
+  regionGroup    String   // Pilot | Algoma District | East | South | West | North | ...
+  regionGroups   String?  // JSON-encoded string array of additional region groups
+  direction      String?  // East | South | West | North | AllDirections
+
+  population     Int?
+  populationRaw  String?
+  popInfo        String?
+
+  website        String?
+  contacts       String?  // long text (raw contacts block)
+
+  // Four pillars
+  physical       String?
+  mental         String?
+  spiritual      String?
+  emotional      String?
+
+  // Programming
+  survivors      String?
+  youth          String?
+  connect        String?
+  strategicPlan  String?
+  agm            String?
+  financials     String?
+  notes          String?
+  links          String?  // JSON-encoded array
+
+  hasPhysical    Boolean  @default(false)
+  hasMental      Boolean  @default(false)
+  hasSpiritual   Boolean  @default(false)
+  hasEmotional   Boolean  @default(false)
+  hasSurvivors   Boolean  @default(false)
+  hasYouth       Boolean  @default(false)
+
+  completeness   Float    @default(0)
+  lat            Float?
+  lng            Float?
+
+  imageUrl       String?  // hero image (uploaded by admin)
+  published      Boolean  @default(true)
+
+  staff          Staff[]
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Staff {
+  id           String   @id @default(cuid())
+  communityId  String
+  community    Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  name         String
+  role         String?
+  email        String?
+  phone        String?
+  ext          String?
+  notes        String?
+  order        Int      @default(0)
+}
+
+model Setting {
+  key    String  @id
+  value  String
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actor      String   // email of admin
+  action     String   // create | update | delete | upload
+  entity     String   // Community | Staff
+  entityId   String?
+  payload    String?  // JSON
+  createdAt  DateTime @default(now())
+}

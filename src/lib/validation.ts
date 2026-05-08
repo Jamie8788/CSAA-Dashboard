@@ -1,0 +1,52 @@
+import { z } from 'zod';
+
+export const StaffSchema = z.object({
+  id: z.string().optional(),
+  name: z.string().min(1),
+  role: z.string().nullable().optional(),
+  email: z.string().nullable().optional(),
+  phone: z.string().nullable().optional(),
+  ext: z.string().nullable().optional(),
+  notes: z.string().nullable().optional(),
+  order: z.number().default(0),
+});
+
+export const CommunitySchema = z.object({
+  name: z.string().min(1),
+  slug: z.string().optional(),
+  section: z.string().nullable().optional(),
+  orgType: z.string().min(1),
+  regionGroup: z.string().min(1),
+  regionGroups: z.string().nullable().optional(),
+  direction: z.string().nullable().optional(),
+  population: z.number().nullable().optional(),
+  populationRaw: z.string().nullable().optional(),
+  popInfo: z.string().nullable().optional(),
+  website: z.string().nullable().optional(),
+  contacts: z.string().nullable().optional(),
+  physical: z.string().nullable().optional(),
+  mental: z.string().nullable().optional(),
+  spiritual: z.string().nullable().optional(),
+  emotional: z.string().nullable().optional(),
+  survivors: z.string().nullable().optional(),
+  youth: z.string().nullable().optional(),
+  connect: z.string().nullable().optional(),
+  strategicPlan: z.string().nullable().optional(),
+  agm: z.string().nullable().optional(),
+  financials: z.string().nullable().optional(),
+  notes: z.string().nullable().optional(),
+  hasPhysical: z.boolean().default(false),
+  hasMental: z.boolean().default(false),
+  hasSpiritual: z.boolean().default(false),
+  hasEmotional: z.boolean().default(false),
+  hasSurvivors: z.boolean().default(false),
+  hasYouth: z.boolean().default(false),
+  completeness: z.number().min(0).max(1).default(0),
+  lat: z.number().nullable().optional(),
+  lng: z.number().nullable().optional(),
+  imageUrl: z.string().nullable().optional(),
+  published: z.boolean().default(true),
+  staff: z.array(StaffSchema).default([]),
+});
+
+export type CommunityInput = z.infer<typeof CommunitySchema>;
